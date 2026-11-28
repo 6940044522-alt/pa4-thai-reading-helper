@@ -7,7 +7,7 @@ from google.genai import types
 
 # ---------- ตั้งค่า ----------
 AUTHOR = "Chayata Khemwongthong 6940044522"  
-MODEL = "gemini-3.8-flash"          
+MODEL = "gemini-3.5-flash"          
 
 READERS = {
     "นักเรียนมัธยมต้น": "นักเรียนไทยระดับมัธยมต้น (อายุ 12-15 ปี) อธิบายความหมายเป็นภาษาไทยง่าย ๆ",
