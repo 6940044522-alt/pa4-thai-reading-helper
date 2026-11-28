@@ -6,8 +6,8 @@ from google import genai
 from google.genai import types
 
 # ---------- ตั้งค่า ----------
-AUTHOR = "ชื่อ นามสกุล (รหัสนิสิต)"   # <- ใส่ชื่อตัวเองตรงนี้
-MODEL = "gemini-2.5-flash"           # <- ใช้ชื่อโมเดลเดียวกับใน Lab 10
+AUTHOR = "Chayata Khemwongthong 6940044522"  
+MODEL = "gemini-2.5-flash"          
 
 READERS = {
     "นักเรียนมัธยมต้น": "นักเรียนไทยระดับมัธยมต้น (อายุ 12-15 ปี) อธิบายความหมายเป็นภาษาไทยง่าย ๆ",
@@ -76,26 +76,26 @@ def ask_gemini(article, reader, n_words):
         contents=contents,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
-            temperature=0,                         # ต้องการคำตอบคงที่ ไม่ต้องสร้างสรรค์
+            temperature=0,                         
             response_mime_type="application/json",
         ),
     )
-    return json.loads(response.text)              # response.text เป็น str -> แปลงเป็น dict
+    return json.loads(response.text)              
 
 
 def build_table(words, article):
     df = pd.DataFrame(words, columns=["word", "pos", "meaning", "example", "difficulty"])
     df = df.drop_duplicates("word")
     df["difficulty"] = pd.to_numeric(df["difficulty"], errors="coerce").fillna(3).astype(int).clip(1, 5)
-    df["in_article"] = df["word"].apply(lambda w: w in article)       # เช็กว่า Gemini ไม่ได้แต่งคำขึ้นเอง
+    df["in_article"] = df["word"].apply(lambda w: w in article)       
     df["times_in_article"] = df["word"].apply(lambda w: article.count(w))
-    df = df.sort_values(["difficulty", "word"]).reset_index(drop=True)  # ง่าย -> ยาก
+    df = df.sort_values(["difficulty", "word"]).reset_index(drop=True) 
     df.index = df.index + 1
     return df
 
 
 def highlight(article, words):
-    # ไฮไลต์คำยากในบทความ (คำยาวก่อน กันคำสั้นไปทับคำยาว)
+
     out = article
     for i, w in enumerate(sorted(words, key=len, reverse=True)):
         out = out.replace(w, f"\x00{i}\x00")
@@ -137,7 +137,7 @@ if st.button("🔍 วิเคราะห์บทความ", type="primary
         except Exception as e:
             st.error(f"เกิดข้อผิดพลาด: {e}")
 
-# เก็บผลไว้ใน session_state เพื่อไม่ให้หายตอนกดปุ่มดาวน์โหลด (Streamlit รันใหม่ทั้งไฟล์ทุกครั้งที่กด)
+
 if "result" in st.session_state:
     data, df, article_used, reader_used = st.session_state["result"]
 
